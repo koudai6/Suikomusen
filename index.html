@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
-<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon-v2.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v3.png">
+<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon-v3.png">
 <title>聊天</title>
 <style>
 :root{--bg:#fff;--ink:#111;--mute:#8e8e93;--tb:#fff;--tbc:#111;--mb:#e6e6e8;--mbc:#111;--sh:0 1px 4px rgba(0,0,0,.08);--glass:rgba(255,255,255,.72);--pill:rgba(120,120,128,.14);--field:#fff;--line:rgba(0,0,0,.08);--ff:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif}
@@ -771,6 +771,19 @@ header .av img, .av img {
 }
 </style>
 
+<style id="fix-chat-no-shrink">
+/* 聊天是纵向 flex 容器，消息行 min-height:0 时内容一多就会被压扁、互相重叠；禁止压缩 */
+#chat>*{flex-shrink:0!important}
+#chat .r{min-height:min-content!important}
+</style>
+<style id="avatar-squircle-v3">
+/* 头像：真正的方圆（连续曲率的 squircle），用蒙版裁切，尺寸沿用现有设置 */
+#chat .r .mav,#chat .mav,header .av,.av{
+  border-radius:0!important;overflow:hidden!important;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0C90 0 100 10 100 50S90 100 50 100 0 90 0 50 10 0 50 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+#chat .r .mav img,#chat .mav img,header .av img,.av img{border-radius:0!important}
+</style>
 </head>
 <body>
 <div id="app">
