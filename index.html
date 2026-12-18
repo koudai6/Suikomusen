@@ -784,6 +784,46 @@ header .av img, .av img {
 }
 #chat .r .mav img,#chat .mav img,header .av img,.av img{border-radius:0!important}
 </style>
+<style id="mom-redesign">
+/* ===== 朋友圈：与主屏幕一致的黑白细描边风格 ===== */
+#momPage{--mbg:#fff;--mdot:#000;--mcard:#fff;--mln:#000;--mmu:#555;--mink:#000;--mon:#fff;--minv:#000;background-color:var(--mbg);background-image:radial-gradient(circle,var(--mdot) 1.6px,transparent 2.1px),radial-gradient(circle,var(--mdot) 1.6px,transparent 2.1px);background-size:33px 38.6px;background-position:0 0,16.5px 19.3px;color:var(--mink)}
+html.dk #momPage{--mbg:#000;--mdot:#fff;--mcard:#000;--mln:#fff;--mmu:#a8a8a8;--mink:#fff;--mon:#000;--minv:#fff}
+@media(prefers-color-scheme:dark){html:not(.lt) #momPage{--mbg:#000;--mdot:#fff;--mcard:#000;--mln:#fff;--mmu:#a8a8a8;--mink:#fff;--mon:#000;--minv:#fff}}
+#momPage .mnav{height:56px;padding:6px 16px 0;background:none}
+#momPage .mnav b{font-size:16px;font-weight:900;letter-spacing:.5px}
+#momPage .mnav button{width:38px;height:38px;padding:0;border:1.5px solid var(--mln);border-radius:13px;background:var(--mcard);color:var(--mink)}
+#momPage .mnav svg{width:17px;height:17px;stroke-width:1.7}
+#momList{padding:6px 0 calc(40px + env(safe-area-inset-bottom))}
+#momList .kp{margin:6px 16px 16px;padding:0;text-align:left;border:1.5px solid var(--mln);border-radius:32px;background:var(--mcard);overflow:hidden}
+#momList .kcv{height:96px;border-radius:0;border-bottom:1.5px solid var(--mln);background:var(--mcard) center/cover no-repeat;cursor:pointer}
+#momList .kcv.d{background-image:radial-gradient(circle,var(--mdot) 1.6px,transparent 2.1px),radial-gradient(circle,var(--mdot) 1.6px,transparent 2.1px);background-size:16px 18px;background-position:0 0,8px 9px}
+#momList .krow{display:flex;align-items:center;gap:12px;padding:14px 16px}
+#momList .kinfo{flex:1;min-width:0}
+#momList .av.kav{width:58px;height:58px;margin:0;border:0;font-size:22px;flex:none}
+#momList .kn{margin:0;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#momList .ks{margin-top:3px;font-size:12px;font-weight:600;color:var(--mmu)}
+#momList .kst{margin:0;gap:18px;justify-content:flex-end}
+#momList .kst div{align-items:center}
+#momList .kst b{font-size:17px;font-weight:900}
+#momList .kst span{font-size:11px;font-weight:600;color:var(--mmu)}
+#momList .kc{margin:0 16px 14px;padding:16px;border:1.5px solid var(--mln);border-radius:28px;background:var(--mcard);box-shadow:none}
+#momList .av.ksm{width:40px;height:40px}
+#momList .kname{font-size:15px;font-weight:900}
+#momList .ktime{font-size:11px;font-weight:600;color:var(--mmu)}
+#momList .kdl{padding:3px 10px;border:1.5px solid var(--mln);border-radius:12px;font-size:12px;font-weight:700;color:var(--mink)}
+#momList .kx{font-size:15px;font-weight:500;line-height:1.6}
+#momList .ki{gap:6px}
+#momList .ki img{border:1.5px solid var(--mln);border-radius:16px}
+#momList .kac{margin-top:14px;padding-top:12px;border-top:1.5px dotted var(--mln);gap:22px}
+#momList .kb{color:var(--mink);font-size:13px;font-weight:800}
+#momList .klk{margin-top:10px;font-size:12px;font-weight:600;color:var(--mmu)}
+#momList .kcm{margin-top:10px;padding:10px 14px;border:1.5px solid var(--mln);border-radius:18px;background:none;font-size:14px;font-weight:500}
+#momList .kcm b{font-weight:900}
+#momList .kin{margin-top:12px;padding:3px 3px 3px 14px;border:1.5px solid var(--mln);border-radius:20px;background:none}
+#momList .kin input{color:var(--mink)}
+#momList .ksd{background:var(--minv);color:var(--mon)}
+#momList .hint{margin:24px 16px 0;padding:18px;border:1.5px dashed var(--mln);border-radius:24px;background:var(--mcard);color:var(--mmu);font-weight:600;text-align:center}
+</style>
 </head>
 <body>
 <div id="app">
@@ -904,7 +944,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clear
 const idb=()=>new Promise((ok,no)=>{const q=indexedDB.open('chatdb',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 async function kvGet(k){try{const d=await idb();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch(e){}}
 async function kvSet(k,v){try{const d=await idb();d.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}
-const DEF_CFG={muteKeep:true,auto:true,minDelay:2,maxDelay:6,cardMin:1,cardMax:3,quoteProb:15,stickerProb:15,emojiProb:15,readOn:true,readProb:15,spliceOn:true,spliceProb:25,spliceMin:2,spliceMax:3,statusHours:6,statusProb:70,callProb:5,transferProb:5,xferMin:1,xferMax:520,momentPerDay:2,xferOn:true,decMin:3,decMax:10,decMulti:3,letPerDay:1,letReplyProb:80,letMin:20,letMax:120,letCardMin:3,letCardMax:5,momLikeProb:90,momCmtProb:60,momReplyProb:50,momReplyReplyProb:50,patOn:true,patProb:10,patTexts:['拍了拍我','拍了拍我的脑袋','拍了拍我，说想我了'],myPatTexts:['拍了拍对方','拍了拍对方的脑袋'],patReplyProb:60};
+const DEF_CFG={muteKeep:true,auto:true,minDelay:2,maxDelay:6,cardMin:1,cardMax:3,quoteProb:15,stickerProb:15,emojiProb:15,readOn:true,readProb:15,spliceOn:true,spliceProb:25,spliceMin:2,spliceMax:3,statusHours:6,statusProb:70,callProb:5,transferProb:5,xferMin:1,xferMax:520,momentPerDay:2,xferOn:true,xferAcceptProb:85,decMin:3,decMax:10,decMulti:3,letPerDay:1,letReplyProb:80,letMin:20,letMax:120,letCardMin:3,letCardMax:5,momLikeProb:90,momCmtProb:60,momReplyProb:50,momReplyReplyProb:50,patOn:true,patProb:10,patTexts:['拍了拍我','拍了拍我的脑袋','拍了拍我，说想我了'],myPatTexts:['拍了拍对方','拍了拍对方的脑袋'],patReplyProb:60};
 const T0=new Date().setHours(10,12,0,0);
 function mkDef(){
   const tx=['嗯嗯','我在呢','想你','乖','好呀','抱抱','我爱你','想你了','亲亲'],cards=tx.map((c,i)=>({id:i+1,type:'text',content:c,group:'public',enabled:true}));
@@ -915,7 +955,7 @@ function mkDef(){
   msgs:[]};
 }
 let D=mkDef(),saveT;
-const save=()=>{try{notifyScan()}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>kvSet('D',D),250)};
+const save=()=>{if(!window.__booted)return;try{notifyScan()}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>kvSet('D',D),250)};
 /* ===== 图片压缩 ===== */
 function pick(file,max,cb){
   if(file.type==='image/gif'&&file.size<800000){const f=new FileReader();f.onload=()=>cb(f.result);f.readAsDataURL(file);return}
@@ -1158,7 +1198,8 @@ $('factoryReset').onclick=()=>{modal('恢复网站初始状态',b=>{b.append(h('
 const S_=(k,l,hint,min,max)=>({k,l,hint,t:'n',min,max,u:'秒'}),C_=(k,l,hint,min,max,u,d)=>({k,l,hint,t:'n',min,max,u:u||'条',d}),P_=(k,l,hint,d)=>({k,l,hint,t:'p',d}),B_=(k,l,hint)=>({k,l,hint,t:'b'}),M_=(k,l,hint,d)=>({k,l,hint,t:'n',min:0,max:99999,u:'元',step:10,d});
 const FIELDS=[
  ['回复频率','调整对方回复的等待时间、每次回复的字卡数量，以及文字 / 表情回复的概率。',[S_('minDelay','最快回复','',1,3600),S_('maxDelay','最慢回复','',1,3600),C_('cardMin','最少回几条','',1,10),C_('cardMax','最多回几条','',1,10),P_('quoteProb','引用我的消息','文字回复里引用你最近发的话'),P_('stickerProb','回表情包','每条回复变成表情包的概率'),P_('emojiProb','回 Emoji','每条回复变成 Emoji 的概率')]],
- ['回复方式','控制对方是否会出现已读不回，以及是否把多张字卡拼成一条消息。',[B_('readOn','开启已读不回',''),P_('readProb','已读不回的概率','','readOn'),B_('spliceOn','开启拼字卡',''),P_('spliceProb','拼字卡的概率','每条文字回复是否拼接','spliceOn'),C_('spliceMin','一次最少拼几句','',2,8,'句','spliceOn'),C_('spliceMax','一次最多拼几句','',2,8,'句','spliceOn')]]
+ ['回复方式','控制对方是否会出现已读不回，以及是否把多张字卡拼成一条消息。',[B_('readOn','开启已读不回',''),P_('readProb','已读不回的概率','','readOn'),B_('spliceOn','开启拼字卡',''),P_('spliceProb','拼字卡的概率','每条文字回复是否拼接','spliceOn'),C_('spliceMin','一次最少拼几句','',2,8,'句','spliceOn'),C_('spliceMax','一次最多拼几句','',2,8,'句','spliceOn')]],
+ ['转账','控制转账功能是否开启，以及对方主动转账、收下或退还你转账的概率。',[B_('xferOn','开启转账','关闭后，加号菜单里不再有转账，对方也不会主动转账'),P_('transferProb','对方主动转账的概率','每次回复后，对方给你转账的概率','xferOn'),M_('xferMin','主动转账最小金额','','xferOn'),M_('xferMax','主动转账最大金额','','xferOn'),P_('xferAcceptProb','对方收下你转账的概率','你转账后，对方收款的概率，其余会退还','xferOn')]]
 ];
 function deps(){document.querySelectorAll('#setBody .gr[data-d]').forEach(r=>r.classList.toggle('off',D.cfg[r.dataset.d]===false))}
 function gRow(f){
@@ -1292,7 +1333,7 @@ function openXfer(){
   let a,n;modal('转账',b=>{a=h('input');a.type='number';a.inputMode='decimal';a.placeholder='金额';n=h('input');n.placeholder='备注（可选）';b.append(a,n)},
   [['取消'],['转账',()=>{const v=Math.round(parseFloat(a.value)*100)/100;if(!(v>0)){toast('请输入金额');return false}const m=sendMsg({type:'pay',x:v,note:n.value.trim().slice(0,12),status:'pending'});setTimeout(()=>resolveXfer(m),rnd(3000,9000))},'pr']]);
 }
-function resolveXfer(m){if(m.status!=='pending')return;m.status=Math.random()<.85?'received':'returned';render();save()}
+function resolveXfer(m){if(m.status!=='pending')return;m.status=Math.random()*100<(D.cfg.xferAcceptProb==null?85:D.cfg.xferAcceptProb)?'received':'returned';render();save()}
 chat.addEventListener('click',e=>{
   const p=e.target.closest('.pay.tap');if(!p)return;const m=D.msgs.find(x=>String(x.id)===p.dataset.id);if(!m||m.status!=='pending')return;
   modal('收到转账 ¥'+Number(m.x).toLocaleString(),b=>b.append(h('div','',m.note||'对方向你转账')),[['退还',()=>{m.status='returned';render();save()}],['收款',()=>{m.status='received';render();save()},'pr']]);
@@ -1320,7 +1361,7 @@ function renderMom(){
   const mn=D.moments.filter(m=>m.w==='m'),lk=mn.reduce((a,m)=>a+m.likes.filter(x=>x==='t').length,0);
   const pf=h('div','kp'),cv=h('div','kcv');if(D.S.momCover)cv.style.backgroundImage='url('+D.S.momCover+')';cv.onclick=()=>$('momCoverIn').click();
   const st=h('div','kst');st.innerHTML='<div><b>'+mn.length+'</b><span>动态</span></div><div><b>'+lk+'</b><span>获赞</span></div>';
-  const myProfileAv=avEl(D.S.myAv,myName(),'kav');myProfileAv.title='更换头像';myProfileAv.style.cursor='pointer';myProfileAv.onclick=()=>$('myAvPicker').click();const myProfileId=h('div','ks','@'+(D.S.myId||'me'));myProfileId.title='编辑资料';myProfileId.style.cursor='pointer';myProfileId.onclick=()=>editProfile();pf.append(cv,myProfileAv,h('div','kn',myName()),myProfileId,st);L.append(pf);
+  const myProfileAv=avEl(D.S.myAv,myName(),'kav');myProfileAv.title='更换头像';myProfileAv.style.cursor='pointer';myProfileAv.onclick=()=>$('myAvPicker').click();const myProfileId=h('div','ks','@'+(D.S.myId||'me'));myProfileId.title='编辑资料';myProfileId.style.cursor='pointer';myProfileId.onclick=()=>editProfile();const kr=h('div','krow'),kif=h('div','kinfo');kif.append(h('div','kn',myName()),myProfileId);kr.append(myProfileAv,kif,st);pf.append(cv,kr);if(!D.S.momCover)cv.classList.add('d');L.append(pf);
   if(!D.moments.length)L.append(h('div','hint','还没有动态\n点右上角相机发布，对方也会自己发\n点封面可以换封面图'));
   D.moments.forEach(m=>{
     const mine=m.w==='m',nm=mine?myName():D.S.name,c=h('div','kc'),hd=h('div','kh'),tx=h('div','kt');
@@ -1361,7 +1402,7 @@ function incoming(){
 }
 $('cAcc').onclick=()=>connect();$('cRej').onclick=()=>hang('已拒绝');
 /* ===== 启动 ===== */
-(async()=>{const d=await kvGet('D');if(d){D=Object.assign(mkDef(),d);D.cfg={...DEF_CFG,...(d.cfg||{})};D.S={...mkDef().S,...(d.S||{})}}D.cards=D.cards.filter(c=>c.type!=='pat');apply();render();D.moments=D.moments||[];
+(async()=>{const d=await kvGet('D');if(d){D=Object.assign(mkDef(),d);D.cfg={...DEF_CFG,...(d.cfg||{})};D.S={...mkDef().S,...(d.S||{})}}D.cards=D.cards.filter(c=>c.type!=='pat');window.__booted=true;try{apply()}catch(e){console.error(e);toast('加载出错：'+e.message)}try{homeApply()}catch(e){console.error(e)}try{render()}catch(e){console.error(e);toast('聊天加载出错：'+e.message)}D.moments=D.moments||[];
   D.msgs.forEach(m=>{if(m.type==='decide'&&!m.ans)setTimeout(()=>resolveDec(m),Math.max(0,(m.at||0)-Date.now()))});
   D.msgs.forEach(m=>{if(m.type==='pay'&&m.w==='m'&&m.status==='pending'&&!m.keep&&Date.now()-m.t>60000)resolveXfer(m)});
   statusTick(!D.status);momTick();setInterval(()=>{statusTick(false);momTick()},60000)})();
@@ -1558,6 +1599,11 @@ $('bkExp').onclick=()=>{try{dl(fullSnapshot(),'完整网站备份_'+new Date().t
 $('bkImp').onclick=()=>$('fullImp').click();
 $('decApp').onclick=openDec;
 {const _sd=sendDecide;sendDecide=function(){const r=_sd.apply(this,arguments);if(!$('home').classList.contains('off'))openChat();return r}}
+
+/* ===== 启动保护：先画出主屏幕，读取本地数据过慢时提示 ===== */
+try{homeApply()}catch(e){console.error(e)}
+setTimeout(()=>{if(!window.__booted)toast('正在读取本地数据…')},3000);
+setTimeout(()=>{if(!window.__booted)toast('读取本地数据很慢：请关闭其它打开本站的标签页后刷新，期间先不要改动内容')},9000);
 </script>
 </body>
 </html>
